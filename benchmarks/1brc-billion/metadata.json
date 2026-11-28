@@ -1,0 +1,31 @@
+{
+  "benchmark": "1BRC",
+  "rows": 1000000000,
+  "input_bytes": 13795558491,
+  "input_sha256": "071e6a5a5d11117511a4f331da7a052689a696525226d1d0c82c38942905dec2",
+  "output_sha256_lf": "6e8091515625d423185453bb284ea366c54349ca637eecc226e991e577122c15",
+  "stations": 413,
+  "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+  "os": "Microsoft Windows NT 10.0.26300.0 (x64)",
+  "pairs": 5,
+  "processing_threads_per_run": 1,
+  "warm_filesystem_cache": true,
+  "run_order": "alternated",
+  "programs": [
+    {
+      "name": "fort",
+      "version": "1.3.0",
+      "optimization": "FOPT004",
+      "executable": "stations.exe",
+      "input_buffer_bytes": 262144,
+      "sha256": "213bf58e0cb20cc5194e5194f00d8e977f7af69a265c2cf34b4a131e8994e2fc"
+    },
+    {
+      "name": "csharp",
+      "runtime": ".NET 10.0.12",
+      "executable": "StationReport.exe",
+      "input_buffer_bytes": 65536,
+      "sha256": "1a276fe94314de4d054be31537ea8e44e72825b1dcccfb0421be30be81bb2bbb"
+    }
+  ]
+}
