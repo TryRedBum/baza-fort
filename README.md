@@ -4,33 +4,31 @@
 
 [Последний выпуск](https://github.com/TryRedBum/baza-fort/releases/latest) · [Загрузки, курс и справочник](https://soft4u.tech/baza-fort/) · [Веб-компилятор](https://soft4u.tech/baza-fort/compiler/)
 
-## [Выпуск 1.8.0](https://github.com/TryRedBum/baza-fort/releases/tag/v1.8.0)
+## [Выпуск 1.8.1](https://github.com/TryRedBum/baza-fort/releases/tag/v1.8.1)
 
 | Комплект | Windows x64 | Linux x64 |
 | --- | --- | --- |
-| Форт и База | [Установщик](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-fort-1.8.0-windows-x64-setup.exe) · [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-fort-1.8.0-windows-x64.zip) | [DEB](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-native_1.8.0_amd64.deb) · [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-fort-1.8.0-linux-x64.tar.gz) |
-| Отдельная База | [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-assembler-1.8.0-windows-x64.zip) | [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.0/baza-assembler-1.8.0-linux-x64.tar.gz) |
+| Форт и База | [Установщик](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-windows-x64-setup.exe) · [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-windows-x64.zip) | [DEB](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-native_1.8.1_amd64.deb) · [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-linux-x64.tar.gz) |
+| Отдельная База | [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-assembler-1.8.1-windows-x64.zip) | [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-assembler-1.8.1-linux-x64.tar.gz) |
 
-* **Крупные проекты.** Компилятор выделяет память по мере добавления модулей, имён, параметров и локальных переменных. В «Базе» расширены возможности макросов, объектных секций и проверки сохранности значений в регистрах и стеке.
-* **Точные суммы.** На Windows и Linux x64 обычное число поддерживает до 28 знаков после точки. Можно выбрать правило округления и перевести значение в целые единицы без потери точности. У совместимого формата `число<д>` остаются четыре знака.
-* **Формы Windows.** В одном окне можно разместить несколько независимых элементов `РазличияТекста`. Конструктор принимает большие макеты и длинные подписи.
-* **Android ARM64.** Для форм добавлены обработчики жизненного цикла и сканирования, навигация, работа с документами и восстановление данных через SQLite.
-* **Веб и отчёты.** «Базовая» помогает разбирать поля формы и вести сеансы, обновлять сводки SQLite при изменении документов, выгружать CSV и строить графики SVG.
-* **Обмен с 1С.** Клиент `Базовая.Веб.OData` читает метаданные и страницы данных. На учебной базе 1С 8.3 через OData 3.0 проверили создание, проведение и отмену проведения документа. При потере ответа сначала сверьте состояние документа по ключу.
+* **Очереди PostgreSQL.** Несколько обработчиков могут брать задания из одной очереди. Если строка уже заблокирована, следующий обработчик получает свободные задания. Для повтора после сбоя используйте постоянный ключ операции и проверяйте его у получателя.
+* **Прогноз продаж.** Метод `Базовая.Аналитика.ПрогнозПериода` учитывает завершённые рабочие дни и переносы в календаре. Продажи текущего незавершённого дня в сумму передавать не нужно.
+* **Видео.** Управляйте внешним проигрывателем mpv из Форта или встраивайте видео в форму Windows x64 через libmpv. Проигрыватель и библиотека устанавливаются отдельно.
+* **Обмен по OData.** Добавлены проверки версии протокола и переходов между страницами. Запрос можно отменить во время ожидания ответа.
+* **Компилятор и редактор.** Исправлены поиск символов в крупных проектах и возврат из камеры в форму Android. Для поддерживаемых целочисленных операций База повторно проверяет границы и операнды перед удалением лишних проверок. Добавлены проверки контрактов и срока жизни заимствованных значений.
 
-Во время разработки проверили проект из 523 файлов на Windows и Linux. Это размер контрольного примера. Для веб-компилятора и защищённых проектов действуют отдельные квоты. Испытания на физическом складском терминале и независимая проверка всех профилей OData продолжаются по плану 1.8.1.
+Проверки на физическом терминале Android со сканером и на процессоре ARM64 ещё предстоят. Прогнозы сверены на контрольных данных, сверка с исходной обезличенной выгрузкой остаётся открытой. Файлы Windows без подписи Authenticode. При проверке через WinGet защита SmartScreen остановила автоматическую установку.
 
 <details>
-<summary>Fort and Baza 1.8.0 · English release notes</summary>
+<summary>Fort and Baza 1.8.1 · English release notes</summary>
 
-* **Larger projects.** The compiler grows its storage as you add modules, names, parameters and local variables. Baza can expand larger macros, write larger object files and track more named values across register and stack operations.
-* **Exact decimals.** On Windows and Linux x64, ordinary numbers support up to 28 decimal places. You can choose a rounding rule or convert an amount to whole units without silently losing precision. The legacy `число<д>` format keeps four decimal places.
-* **Windows forms.** You can put several independent `РазличияТекста` text comparison controls in one window. The designer also supports larger layouts and longer captions.
-* **Android ARM64.** Forms now support lifecycle and scanner events, navigation, document access and restoring saved data from SQLite.
-* **Web apps and reporting.** The standard library can parse form fields, manage sessions, update SQLite summaries when documents change, export CSV and draw SVG charts.
-* **1C integration.** The `Базовая.Веб.OData` client reads metadata and paginated results. Tests against a 1C 8.3 training database covered creating, posting and unposting documents over OData 3.0. If a response is lost, check the document by its key before retrying.
+* **PostgreSQL job queues.** Multiple workers can claim jobs from one queue. Each worker skips locked rows and picks up available work. To prevent a duplicate action after a crash, reuse the same operation key and check it on the receiving end.
+* **Sales projections.** `Базовая.Аналитика.ПрогнозПериода` uses completed business days and calendar overrides. Exclude sales from the current day until that day is complete.
+* **Video playback.** Control an external mpv player from Fort or embed video in a Windows x64 form using libmpv. Install the player or the library separately.
+* **OData.** The client checks protocol versions and page transitions. You can cancel a request while waiting for a response.
+* **Compiler and editor.** This release fixes symbol lookup in large projects and restores focus when you return from the Android camera. For supported integer operations, Baza verifies the operands and bounds before eliminating redundant checks. The compiler also checks contracts and the lifetime of borrowed values.
 
-Development builds handled a 523-file project on Windows and Linux. That figure describes the test case. The web compiler and protected projects retain separate quotas. Testing on a physical warehouse terminal and independent checks of the remaining OData profiles are planned for 1.8.1.
+Testing on a physical Android scanner and on ARM64 hardware is pending. The sales projection passed controlled examples. Verification against the original anonymized export is still pending. Windows binaries are unsigned. SmartScreen blocked unattended installation during the WinGet test.
 
 </details>
 
