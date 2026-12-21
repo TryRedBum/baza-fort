@@ -4,31 +4,27 @@
 
 [Последний выпуск](https://github.com/TryRedBum/baza-fort/releases/latest) · [Загрузки, курс и справочник](https://soft4u.tech/baza-fort/) · [Веб-компилятор](https://soft4u.tech/baza-fort/compiler/)
 
-## [Выпуск 1.8.1](https://github.com/TryRedBum/baza-fort/releases/tag/v1.8.1)
+## [Выпуск 1.8.2](https://github.com/TryRedBum/baza-fort/releases/tag/v1.8.2)
 
 | Комплект | Windows x64 | Linux x64 |
 | --- | --- | --- |
-| Форт и База | [Установщик](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-windows-x64-setup.exe) · [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-windows-x64.zip) | [DEB](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-native_1.8.1_amd64.deb) · [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-fort-1.8.1-linux-x64.tar.gz) |
-| Отдельная База | [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-assembler-1.8.1-windows-x64.zip) | [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.1/baza-assembler-1.8.1-linux-x64.tar.gz) |
+| Форт и База | [Установщик](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-fort-1.8.2-windows-x64-setup.exe) · [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-fort-1.8.2-windows-x64.zip) | [DEB](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-native_1.8.2_amd64.deb) · [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-fort-1.8.2-linux-x64.tar.gz) |
+| Отдельная База | [ZIP](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-assembler-1.8.2-windows-x64.zip) | [TAR.GZ](https://github.com/TryRedBum/baza-fort/releases/download/v1.8.2/baza-assembler-1.8.2-linux-x64.tar.gz) |
 
-* **Очереди PostgreSQL.** Несколько обработчиков могут брать задания из одной очереди. Если строка уже заблокирована, следующий обработчик получает свободные задания. Для повтора после сбоя используйте постоянный ключ операции и проверяйте его у получателя.
-* **Прогноз продаж.** Метод `Базовая.Аналитика.ПрогнозПериода` учитывает завершённые рабочие дни и переносы в календаре. Продажи текущего незавершённого дня в сумму передавать не нужно.
-* **Видео.** Управляйте внешним проигрывателем mpv из Форта или встраивайте видео в форму Windows x64 через libmpv. Проигрыватель и библиотека устанавливаются отдельно.
-* **Обмен по OData.** Добавлены проверки версии протокола и переходов между страницами. Запрос можно отменить во время ожидания ответа.
-* **Компилятор и редактор.** Исправлены поиск символов в крупных проектах и возврат из камеры в форму Android. Для поддерживаемых целочисленных операций База повторно проверяет границы и операнды перед удалением лишних проверок. Добавлены проверки контрактов и срока жизни заимствованных значений.
+* **Компилятор x64.** Ускорены расчёты по последовательным записям, циклическое удвоение с накоплением суммы и поиск по строкам UTF-8. Пересоберите приложение, чтобы применить оптимизации.
+* **Серверные приложения.** HTTP-сервер умеет передавать файлы по частям. В Базовой появились кольцевой буфер, наблюдение за ресурсами и ограничения для дочерних процессов. Windows-программы учитывают работу в терминальных сеансах.
+* **Вычисления и видео.** В Windows режим «Авто» отличает аппаратный GPU от программного адаптера. В Linux доступны вычисления через OpenCL и запись видео через FFmpeg. Аппаратное ускорение в Linux требует отдельной проверки на совместимом оборудовании.
 
-Проверки на физическом терминале Android со сканером и на процессоре ARM64 ещё предстоят. Прогнозы сверены на контрольных данных, сверка с исходной обезличенной выгрузкой остаётся открытой. Файлы Windows без подписи Authenticode. При проверке через WinGet защита SmartScreen остановила автоматическую установку.
+На Xeon E5-2670 в FortBench кандидат rc2 опередил C по медиане времени операции в 8 из 10 сравнений. C быстрее при чтении по индексам и в SQLite. При экспорте SVG, распаковке GZIP, чтении SQLite и обмене по HTTP пик памяти Форта был ниже во всех 48 парах. Windows-файлы без подписи Authenticode.
 
 <details>
-<summary>Fort and Baza 1.8.1 · English release notes</summary>
+<summary>Fort and Baza 1.8.2 · English release notes</summary>
 
-* **PostgreSQL job queues.** Multiple workers can claim jobs from one queue. Each worker skips locked rows and picks up available work. To prevent a duplicate action after a crash, reuse the same operation key and check it on the receiving end.
-* **Sales projections.** `Базовая.Аналитика.ПрогнозПериода` uses completed business days and calendar overrides. Exclude sales from the current day until that day is complete.
-* **Video playback.** Control an external mpv player from Fort or embed video in a Windows x64 form using libmpv. Install the player or the library separately.
-* **OData.** The client checks protocol versions and page transitions. You can cancel a request while waiting for a response.
-* **Compiler and editor.** This release fixes symbol lookup in large projects and restores focus when you return from the Android camera. For supported integer operations, Baza verifies the operands and bounds before eliminating redundant checks. The compiler also checks contracts and the lifetime of borrowed values.
+* **x64 compiler.** Rebuild your program to benefit from faster fixed-width record processing, modular doubling with accumulation and UTF-8 string operations.
+* **Server applications.** The HTTP server can queue file responses and send them in chunks. The standard library provides a ring buffer, resource monitoring and limits for child processes. Windows executables are now terminal-server aware.
+* **Compute and video.** On Windows, automatic device selection skips software adapters. Linux supports OpenCL compute and FFmpeg recording. Hardware acceleration on Linux still needs verification on a compatible device.
 
-Testing on a physical Android scanner and on ARM64 hardware is pending. The sales projection passed controlled examples. Verification against the original anonymized export is still pending. Windows binaries are unsigned. SmartScreen blocked unattended installation during the WinGet test.
+On a Xeon E5-2670, rc2 had lower median operation time than C in 8 of 10 FortBench comparisons. C was faster on indexed reads and SQLite. Fort had lower peak working set in all 48 SVG, GZIP, SQLite and HTTP pairs. Windows binaries are not Authenticode-signed.
 
 </details>
 
